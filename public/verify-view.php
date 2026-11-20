@@ -1,5 +1,5 @@
 <?php
-require dirname(__DIR__).'/app/bootstrap.php';
+require_once dirname(__DIR__).'/app/bootstrap.php';
 header('Content-Type: text/html; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store, private');
