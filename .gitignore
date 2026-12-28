@@ -25,3 +25,13 @@ config.local.php*
 /storage/music/
 /storage/*.lock
 /storage/mail-delivery.disabled*
+
+# Server backup push 2026-12-29: secrets/runtime
+.env*
+!.env.example
+!.env.*.example
+vendor/
+target/
+*.bak*
+storage/logs/
+uploads/

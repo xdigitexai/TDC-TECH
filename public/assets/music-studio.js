@@ -20,7 +20,7 @@
     let out=''; for(let i=0;i<bytes.length;i++) out+=('0'+bytes[i].toString(16)).slice(-2);
     return out.slice(0,n);
   }
-  function money(n){ return '€'+Number(n||0).toFixed(2); }
+  function money(n){ return tdcMoney(n); }
 
   /* ── API helpers ─────────────────────────────────────────────── */
   let csrfToken='';
@@ -681,7 +681,7 @@
     if(k==='video') return 'Music video';
     return 'Single';
   }
-  function fmtMoney(value){ return '€'+Number(value||0).toFixed(2); }
+  function fmtMoney(value){ return tdcMoney(value); }
   function fmtDate(value){
     if(!value) return '—';
     const d=new Date(String(value).replace(' ','T')+'Z');
@@ -1176,7 +1176,7 @@
           '<div class="ms-order-main"><div class="ms-order-title">#'+esc(o.id)+' · '+esc(o.description||'Music order')+'</div>'+
             '<div class="ms-order-meta"><span class="status-badge '+statusClass(o.status)+'">'+esc(statusText(o.status))+'</span>'+
             '<span>'+esc(fmtDate(o.created_at))+'</span><span>'+esc(o.service||'Music & Distribution')+'</span></div></div>'+
-          '<div class="ms-order-right"><span class="ms-order-amt">€'+amount.toFixed(2)+'</span>'+
+          '<div class="ms-order-right"><span class="ms-order-amt">'+tdcMoney(amount)+'</span>'+
             '<a class="ms-inv-link" href="/api/document.php?order='+encodeURIComponent(o.id)+'" target="_blank" rel="noopener">Invoice</a></div>'+
         '</div>';
       }).join('')+'</div>'+

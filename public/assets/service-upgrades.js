@@ -10,7 +10,7 @@
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const money = (v) => '€' + Number(v || 0).toFixed(2);
+  const money = (v) => tdcMoney(v);
   const num = (v) => Number(v || 0).toLocaleString('en-GB');
   const toast = (msg, type) => { if (typeof window.showToast === 'function') window.showToast(msg, type || 'success'); };
   const panel = () => document.getElementById('page-' + PAGE);
@@ -230,10 +230,10 @@
     const btn = $('#sa-launch');
     if (!totalEl) return;
     if (!q) {
-      totalEl.textContent = '€0.00';
+      totalEl.textContent = money(0);
       daysEl.textContent = 'Select a business type and at least one platform.';
       reachEl.textContent = '';
-      noteEl.textContent = 'Rates are set by the TDC team and confirmed on the server.';
+      noteEl.textContent = 'Rates are set by the TDC team.';
       if (btn) { btn.textContent = 'Launch campaign'; btn.disabled = true; }
       return;
     }
@@ -454,10 +454,10 @@
         <div class="up-card"><h3>4. Platforms &amp; budget</h3><p class="up-sub">Rates are per day and set by the TDC team.</p><div id="sa-platforms"></div>
           <div class="up-mode"><button type="button" data-mode="duration" class="on">I know my duration</button><button type="button" data-mode="budget">I know my budget</button></div>
           <div id="sa-mode-fields"></div></div>
-        <div class="up-card"><h3>5. Ad assets</h3><p class="up-sub">Images, video and PDF up to 200 MB each. Validation runs on the server too.</p><div id="sa-upload"></div></div>
+        <div class="up-card"><h3>5. Ad assets</h3><p class="up-sub">Images, video and PDF up to 200 MB each.</p><div id="sa-upload"></div></div>
       </div><aside class="up-stack">
-        <div class="up-summary"><p class="lbl">ESTIMATED SPEND</p><p class="amount" id="sa-total">€0.00</p><p id="sa-days">Select a business type and at least one platform.</p><p id="sa-reach"></p><p id="sa-note">Rates are set by the TDC team and confirmed on the server.</p><p class="err" id="sa-err"></p></div>
-        <div class="up-card"><div class="up-wallet"><span>Wallet balance</span><b id="sa-balance">€0.00</b></div><button type="button" class="up-btn up-btn-primary" id="sa-launch" style="width:100%" disabled>Launch campaign</button><p class="up-hint">Launching validates the brief, re-quotes on the server, debits your wallet and creates the order in one transaction.</p></div>
+        <div class="up-summary"><p class="lbl">ESTIMATED SPEND</p><p class="amount" id="sa-total">€0.00</p><p id="sa-days">Select a business type and at least one platform.</p><p id="sa-reach"></p><p id="sa-note">Rates are set by the TDC team.</p><p class="err" id="sa-err"></p></div>
+        <div class="up-card"><div class="up-wallet"><span>Wallet balance</span><b id="sa-balance">€0.00</b></div><button type="button" class="up-btn up-btn-primary" id="sa-launch" style="width:100%" disabled>Launch campaign</button><p class="up-hint">Your wallet is charged when you launch the campaign.</p></div>
       </aside></div>`,
       `<div class="up-card"><div class="up-card-hd"><h3>Active campaigns</h3><span class="up-badge up-badge-processing" id="sa-active-count">0</span></div><div id="sa-active"></div></div>`,
       `<div class="up-card"><div class="up-card-hd"><h3>Order history</h3><span class="up-hint" style="margin:0">Click a row to view the brief</span></div><div class="up-table-wrap"><table class="up-table"><thead><tr><th>Order</th><th>Campaign</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="sa-history"></tbody></table></div></div>`,
@@ -862,7 +862,7 @@
     renderTabs(p, ['Press Release', 'Wikipedia Service', 'Order History']);
     renderContent(p, [
       `<div class="up-grid"><div class="up-stack">
-        <div class="up-card"><h3>Select tier</h3><p class="up-sub">Tier 1 is €85.00 · Tier 2 is €250.00. The server re-checks the tier price.</p><div id="pr-tier-box"></div></div>
+        <div class="up-card"><h3>Select tier</h3><p class="up-sub">Tier 1 is ${money(85)} · Tier 2 is ${money(250)}.</p><div id="pr-tier-box"></div></div>
         <div class="up-card"><h3>Article details</h3>
           <div class="up-field"><label>Article title *</label><input id="pr-headline" type="text" maxlength="200" placeholder="Headline for your press release"></div>
           <div class="up-field"><label>Article draft or brief *</label><textarea id="pr-body" style="min-height:130px" placeholder="Paste your draft or brief our copywriters…"></textarea></div>
@@ -883,7 +883,7 @@
         </div>
       </div><aside class="up-stack"><div class="up-summary"><p class="lbl">SELECTED TIER</p><p class="amount" id="wiki-fee">€150.00</p><p>Assessment, sourcing and publishing support.</p><p class="err" id="wiki-err"></p></div>
         <div class="up-card"><button type="button" class="up-btn up-btn-primary" id="wiki-submit" style="width:100%">Submit Wikipedia request</button></div></aside></div>`,
-      `<div class="up-card"><h3>Order history</h3><p class="up-sub">Invoices are generated server-side as real PDFs.</p><div id="pr-history"></div></div>`,
+      `<div class="up-card"><h3>Order history</h3><div id="pr-history"></div></div>`,
     ]);
     PR.uploader = createUploader($('#pr-upload'), 'DOCX, PDF or supporting files · up to 200 MB each');
     PR.wikiUploader = createUploader($('#wiki-upload'), 'PDF, DOCX or TXT · up to 200 MB each');

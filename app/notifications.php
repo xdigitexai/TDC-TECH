@@ -23,7 +23,7 @@ return $response;
 function smtp_command($socket,string $command,array $expected): string {if(fwrite($socket,$command."\r\n")===false)throw new RuntimeException('SMTP connection failed.');return smtp_read($socket,$expected);}
 function smtp_send(string $to,string $subject,string $body,array $attachments=[],?string $html=null): void {
   if(tdc_email_suppressed($to))throw new RuntimeException('Recipient suppressed after prior bounce.');
-  try { if(!$html){require_once '/var/www/shared-xmail/renderer.php';$render=xm_legacy(['name'=>'TDC Tech','site'=>'https://tdctech.org','locale'=>'en','color'=>'#167E78'],$subject,$body,false);$html=$render['html'];} }catch(Throwable $e){error_log('TDC renderer fallback');}
+  try { if(!$html){require_once __DIR__.'/email_template.php';$html=tdc_email_html($subject,$body);} }catch(Throwable $e){error_log('TDC email renderer fallback');}
 
   $host=smtp_setting('TDC_SMTP_HOST');$port=(int)smtp_setting('TDC_SMTP_PORT','587');$user=smtp_setting('TDC_SMTP_USER');$pass=smtp_setting('TDC_SMTP_PASS');$secure=strtolower(smtp_setting('TDC_SMTP_ENCRYPTION','tls'));$from=smtp_setting('TDC_SMTP_FROM');$fromName=smtp_setting('TDC_SMTP_FROM_NAME','TDC Tech');
   if($host===''||$port<1||$user===''||$pass===''||!filter_var($from,FILTER_VALIDATE_EMAIL))throw new RuntimeException('SMTP settings are not configured.');
